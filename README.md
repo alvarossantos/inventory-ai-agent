@@ -1,156 +1,121 @@
-# Inventory AI Agent
+# 🧠 Inventory AI Agent
 
-[![Python Version](https://img.shields.io/badge/python-3.x-blue)](https://www.python.org)[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python Version](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
 
-> Um agente de IA para gestão de inventário: prever demanda, sugerir reposições e automatizar decisões.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://chatgpt.com/LICENSE)
+
+> Agente de Inteligência Artificial para gestão de inventário: previsão de demanda, sugestões de reposição e automação de decisões.
 
 ---
 
 ## 👀 Visão Geral
 
-Este projeto implementa um **agente de inteligência artificial para inventário**, capaz de:
+Este projeto desenvolve um  **agente inteligente para controle de inventário** , com funcionalidades como:
 
-- Projeto desenvolvido no curso IA Master
-- Analisar dados históricos e em tempo real de vendas / estoques
-- Prever demanda futura
-- Sugerir (ou executar) reposições
-- Detectar anomalias no inventário
-- Manter um laço de decisão contínuo com feedback humano
+* Análise de dados históricos e em tempo real
+* Previsão de demanda com modelos de machine learning
+* Sugestão (ou execução) de pedidos de reposição
+* Detecção de anomalias nos níveis de estoque
+* Ciclo de decisão contínuo com possibilidade de feedback humano
 
-O objetivo é reduzir rupturas, excesso de estoque e permitir uma operação mais proativa.
+> 🔍 Desenvolvido como parte do  **Curso IA Master** .
+
+O principal objetivo é reduzir **rupturas** e  **estoques excessivos** , otimizando a operação de forma **proativa** e  **inteligente** .
 
 ---
 
-## 🧱 Estrutura do Projeto
+## 📁 Estrutura do Projeto
 
 ```
-├── main.py
-├── estoque.db
-├── requirements\_dev.txt
-├── .env.example
-├── .flake8
+├── main.py                  # Ponto de entrada do agente
+├── estoque.db               # Banco de dados SQLite com histórico de estoque e transações
+├── requirements_dev.txt     # Dependências para desenvolvimento e testes
+├── .env.example             # Exemplo de variáveis de ambiente
+├── .flake8                  # Configurações de lint
 ├── README.md
 └── (outros módulos / pacotes …)
 ```
 
-- **main.py** — ponto de entrada do agente
-- **estoque.db** — banco de dados SQLite para armazenar histórico de estoque / transações
-- **requirements_dev.txt** — dependências para desenvolvimento / testes
-- **.env.example** — modelo de variáveis de ambiente (ex: credenciais, chaves de API)
-- **.flake8** — configurações de lint
+---
+
+## 🚀 Funcionalidades
+
+| 🔧 Funcionalidade                     | 💡 Descrição                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------------- |
+| **Previsão de Demanda**        | Modelos preditivos baseados em séries temporais, sazonalidade e tendências |
+| **Reposição Inteligente**     | Sugestões de reabastecimento baseadas em previsões e políticas de estoque |
+| **Detecção de Anomalias**     | Identifica picos ou quedas inesperadas no estoque                            |
+| **Loop de Decisão**            | Coleta → Previsão → Decisão → Ação → Feedback humano                 |
+| **Configuração via `.env`** | Integração flexível com APIs, bancos e serviços externos                 |
 
 ---
 
-## 🚀 Funcionalidades Principais
+## ⚙️ Instalação
 
-| Funcionalidade                      | Descrição                                                     |
-| ----------------------------------- | --------------------------------------------------------------- |
-| Previsão de Demanda                | Com base em séries temporais históricas e padrões sazonais   |
-| Reposição Automática             | Determina quantidades e momentos de reabastecimento             |
-| Detecção de Anomalias             | Identifica desvios súbitos nos níveis de estoque              |
-| Loop de Decisão                    | Cíclico: coleta → previsão → decisão → ação → feedback |
-| Interface via variável de ambiente | Permite configurar APIs externas, bancos, etc.                  |
-
----
-
-## 🛠️ Instalação / Execução
-
-1. Clone o repositório
+1. **Clone o repositório**
    ```bash
    git clone https://github.com/alvarossantos/inventory-ai-agent.git
    cd inventory-ai-agent
    ```
-
-````
-
-2. Crie e ative um ambiente virtual (recomendado)
-
+2. **Crie e ative um ambiente virtual**
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # Linux / macOS
+   python -m venv .venv
+   source .venv/bin/activate  # Linux/macOS
    # ou
-   venv\Scripts\activate     # Windows
+   .venv\Scripts\activate     # Windows
    ```
-
-3. Instale dependências
-
+3. **Instale as dependências**
    ```bash
    pip install -r requirements_dev.txt
    ```
-
-4. Crie um arquivo `.env` com as variáveis necessárias (baseando-se em `.env.example`)
-
-5. Execute o agente
-
+4. **Configure variáveis de ambiente**
+   * Copie o arquivo `.env.example` e renomeie para `.env`
+   * Preencha com suas configurações (ex: chaves de API, caminhos de banco etc.)
+5. **Execute o agente**
    ```bash
    python main.py
    ```
 
 ---
 
-## 📦 Uso
+## 📦 Como Funciona
 
-Exemplo de fluxo de execução:
+Exemplo de ciclo completo:
 
-1. O agente lê o histórico de vendas e estoques do `estoque.db`
-2. Executa modelo de previsão de demanda
-3. Identifica necessidades de reposição ou alertas
-4. (Opcional) Envia pedidos via API externa ou apenas sugere ações para usuário
-5. Registra logs e decisões para auditoria
-
-Você pode modularizar ou estender etapas conforme sua necessidade (ex: usar outro banco de dados, outro modelo ML, etc.).
+1. O agente lê o histórico de vendas e estoque no `estoque.db`
+2. Roda um modelo de previsão de demanda
+3. Avalia a necessidade de reposição ou sinaliza anomalias
+4. (Opcional) Executa ações como pedidos automáticos via API
+5. Registra decisões e logs para análise posterior
 
 ---
 
-## ✅ Exemplos / Casos de Uso
+## 🧠 Casos de Uso
 
-* Lojas que vendem um grande número de SKUs com sazonalidade
-* E-commerce que precisa balancear ruptura x capital empatado
-* Operações que desejam automatizar decisões de reposição, mas mantendo supervisão humana
-
----
-
-## 🔍 Boas Referências & Inspiração
-
-* Implementações acadêmicas de controle de inventário com redes neurais e aprendizado por reforço (ex: *Neural Inventory Control*) ([arXiv][1])
-* Abordagens com agentes baseados em LLM para inventário (ex: *InvAgent*) ([arXiv][2])
-* Artigos sobre agentes de IA em inventário — automação, previsão, detecção de anomalias ([Prediko][3])
+* **Lojas físicas** com muitos SKUs e sazonalidade
+* **E-commerces** que precisam balancear capital de giro e disponibilidade
+* **Operações logísticas** com interesse em automação, mas mantendo supervisão humana
 
 ---
 
-## 📊 Métricas e Avaliação
+## 📈 Métricas de Avaliação
 
-Para medir o desempenho do agente:
+A performance do agente pode ser avaliada por:
 
-* **Erro de previsão** (MAPE, RMSE, MAE)
-* **Número de rupturas evitadas**
-* **Redução de estoque excessivo**
-* **Tempo de resposta / latência**
-* **Taxa de aceitação das sugestões pelo usuário**
+* Erro de previsão: `MAPE`, `RMSE`, `MAE`
+* Redução de **rupturas** e de **estoques excedentes**
+* Latência na resposta do sistema
+* Acurácia das recomendações
+* Taxa de aceitação das sugestões pelos operadores humanos
 
-Recomenda-se executar testes históricos (“backtesting”) antes de colocá-lo em produção.
+> 📊 Recomenda-se a prática de **backtesting** com dados históricos antes da produção.
 
 ---
 
 ## 🧩 Extensões Possíveis
 
-* Substituir SQLite por PostgreSQL, MySQL ou outro banco
-* Integrar com ERP, WMS ou APIs de marketplace
-* Trocar / melhorar o modelo de previsão (ex: ARIMA, Prophet, redes neurais)
-* Modularizar em microserviços
-* Implementar interface web ou dashboard
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença **MIT** — consulte o arquivo `LICENSE` para detalhes.
-
----
-
-Se você quiser, posso gerar para você uma **versão final do README já com descrição de cada módulo do seu código**, com exemplos reais e badges. Quer que eu monte isso pra você?
-
-[1]: https://arxiv.org/abs/2306.11246?utm_source=chatgpt.com "Neural Inventory Control in Networks via Hindsight Differentiable Policy Optimization"
-[2]: https://arxiv.org/abs/2407.11384?utm_source=chatgpt.com "InvAgent: A Large Language Model based Multi-Agent System for Inventory Management in Supply Chains"
-[3]: https://www.prediko.io/blog/inventory-ai-agent?utm_source=chatgpt.com "Inventory AI Agents: Use Cases, Features & Deployment [2025]"
-````
+* Substituição do SQLite por bancos como PostgreSQL ou MySQL
+* Integração com ERPs, WMS ou APIs de marketplaces
+* Uso de modelos mais sofisticados (ex: Prophet, LSTM, Transformers)
+* Deploy como **microserviço** ou com interface web usando Streamlit ou Dash
+* Suporte multi-filial e multi-SKU escalável
